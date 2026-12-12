@@ -1,0 +1,51 @@
+﻿@{ Layout = null; }
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kho hàng · EAP</title>
+<link rel="stylesheet" href="~/css/kho.css" asp-append-version="true">
+<script defer src="~/js/kho.js" asp-append-version="true"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<svg width="36" height="38" viewBox="0 0 36 38" fill="none" stroke="#6de5c4" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M18 2 33 10V28L18 36 3 28V10Z M3 10 18 19 33 10M18 19V36M11 6 26 15"/></svg>
+<strong>EAP</strong><span class="brand">Quản lý kho</span>
+<button id="refresh">↻ &nbsp; Tải lại</button>
+</div></header>
+<main class="wrap">
+<div class="row"><h1>Tổng quan kho</h1><button class="primary" id="add">＋ Thêm sản phẩm</button></div>
+<section class="stats">
+<article><span>Sản phẩm</span><b id="total">—</b></article>
+<article><span>Danh mục</span><b id="groups">—</b></article>
+<article><span>Số lượng tồn</span><b id="stock">—</b></article>
+<article><span>Giá trị tồn kho</span><b id="value">—</b></article>
+</section>
+<div id="notice" role="status"></div>
+<section class="panel">
+<nav><button id="products" aria-pressed="true">Sản phẩm</button><button id="categories" aria-pressed="false">Danh mục</button></nav>
+<div class="tools row">
+<input type="search" id="search" aria-label="Tìm kiếm" placeholder="Tìm theo tên hoặc mô tả…">
+<select id="filter" aria-label="Lọc theo danh mục"></select>
+</div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<p id="empty" role="status">Đang tải dữ liệu…</p>
+<footer class="row"><span id="count"></span><button id="prev" aria-label="Trang trước">‹</button><span id="page"></span><button id="next" aria-label="Trang sau">›</button></footer>
+</section>
+</main>
+<dialog id="editor"><form id="form">
+<h2 id="title"></h2>
+<div id="fields">
+<label>Tên<input id="itemName" required pattern=".*\S.*"></label>
+<fieldset id="details">
+<label>Danh mục<select id="category"></select></label>
+<div class="row"><label>Đơn giá (₫)<input type="number" id="price" min="0" step="any" required></label>
+<label>Số lượng<input type="number" id="quantity" min="0" max="2147483647" required></label></div>
+</fieldset>
+<label>Mô tả<textarea id="description" rows="3"></textarea></label>
+</div>
+<p id="warning" role="alert"></p>
+<div class="row"><button type="button" id="cancel">Hủy</button><button class="primary" id="save">Lưu</button></div>
+</form></dialog>
+</body></html>
